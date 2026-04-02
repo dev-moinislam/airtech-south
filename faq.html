@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQ | Airtech South Refrigeration</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .accordion { max-width: 800px; margin: 0 auto; }
+        .acc-item { border: 1px solid var(--bg-gray); margin-bottom: 1rem; border-radius: 0.5rem; overflow: hidden; }
+        .acc-header { background: var(--bg-light); padding: 1.5rem; font-weight: 600; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
+        .acc-header:hover { background: var(--bg-gray); }
+        .acc-body { padding: 0 1.5rem; max-height: 0; overflow: hidden; transition: var(--transition); background: white; }
+        .acc-body.active { padding: 1.5rem; max-height: 500px; }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container header-content">
+            <a href="index.html" class="logo"><i data-lucide="snowflake" class="logo-icon"></i> Airtech South</a>
+            <nav class="nav-links">
+                <a href="index.html">Home</a> <a href="about.html">About</a> <a href="services.html">Services</a> <a href="gallery.html">Gallery</a> <a href="contact.html">Contact</a>
+            </nav>
+            <div class="header-actions">
+                <a href="tel:+19126613072" class="btn btn-primary" style="font-size: 0.875rem; padding: 0.5rem 1rem;"><i data-lucide="phone"></i> Call Now</a>
+                <button class="mobile-menu-btn" id="mobile-menu-btn"><i data-lucide="menu"></i></button>
+            </div>
+        </div>
+        <div class="mobile-menu" id="mobile-menu">
+            <a href="index.html">Home</a> <a href="about.html">About</a> <a href="services.html">Services</a> <a href="gallery.html">Gallery</a> <a href="contact.html">Contact</a>
+        </div>
+    </header>
+
+    <main>
+        <div class="page-header">
+            <div class="container">
+                <h1>Frequently Asked Questions</h1>
+                <p style="color: var(--primary-dark); font-size: 1.25rem;">Got questions? We've got answers.</p>
+            </div>
+        </div>
+
+        <section class="section-bg">
+            <div class="container accordion">
+                
+                <div class="acc-item">
+                    <div class="acc-header" onclick="this.nextElementSibling.classList.toggle('active')">
+                        How often should I have my HVAC system serviced? <i data-lucide="chevron-down"></i>
+                    </div>
+                    <div class="acc-body">
+                        We recommend having your HVAC system serviced at least twice a year—once in the spring before the cooling season and once in the fall before the heating season.
+                    </div>
+                </div>
+
+                <div class="acc-item">
+                    <div class="acc-header" onclick="this.nextElementSibling.classList.toggle('active')">
+                        Do you offer emergency commercial refrigeration repairs? <i data-lucide="chevron-down"></i>
+                    </div>
+                    <div class="acc-body">
+                        Yes! We know that restaurant coolers and freezers can fail at any time. We offer 24/7 emergency dispatch services for commercial refrigeration issues.
+                    </div>
+                </div>
+
+                <div class="acc-item">
+                    <div class="acc-header" onclick="this.nextElementSibling.classList.toggle('active')">
+                        Are your technicians licensed and insured? <i data-lucide="chevron-down"></i>
+                    </div>
+                    <div class="acc-body">
+                        Absolutely. All of our technicians are fully certified, licensed, and insured for both residential and commercial projects.
+                    </div>
+                </div>
+
+                <div class="acc-item">
+                    <div class="acc-header" onclick="this.nextElementSibling.classList.toggle('active')">
+                        Do pool heaters require regular maintenance? <i data-lucide="chevron-down"></i>
+                    </div>
+                    <div class="acc-body">
+                        Yes, pool heaters should be inspected annually by a professional to clean key components and verify that safety mechanisms are functioning correctly.
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container text-center" style="border-top: 1px solid rgba(255,255,255,0.1); padding-top: 2rem;">
+            <p>&copy; 2026 Airtech South Refrigeration. All Rights Reserved.</p>
+        </div>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>

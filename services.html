@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Services | Airtech South Refrigeration</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .service-detail-card {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            background: var(--bg-light);
+            border-radius: 1rem;
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            margin-bottom: 4rem;
+        }
+        @media(min-width: 900px) {
+            .service-detail-card { grid-template-columns: 1fr 1fr; }
+            .service-detail-card:nth-child(even) { direction: rtl; }
+            .service-detail-card:nth-child(even) > * { direction: ltr; }
+        }
+        .service-img-container img {
+            width: 100%; height: 100%; object-fit: cover; min-height: 300px;
+        }
+        .service-content { padding: 3rem; display: flex; flex-direction: column; justify-content: center; }
+        .service-content h2 { color: var(--primary); margin-bottom: 1rem; }
+        .service-content ul { margin: 1.5rem 0; padding-left: 0; }
+        .service-content li { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.5rem; }
+        .service-content li i { color: var(--secondary-accent); }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container header-content">
+            <a href="index.html" class="logo"><i data-lucide="snowflake" class="logo-icon"></i> Airtech South</a>
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="services.html" style="color: var(--accent);">Services</a>
+                <a href="gallery.html">Gallery</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+            <div class="header-actions">
+                <a href="tel:+19126613072" class="btn btn-primary" style="font-size: 0.875rem; padding: 0.5rem 1rem;"><i data-lucide="phone"></i> Call Now</a>
+                <button class="mobile-menu-btn" id="mobile-menu-btn"><i data-lucide="menu"></i></button>
+            </div>
+        </div>
+        <div class="mobile-menu" id="mobile-menu">
+            <a href="index.html">Home</a>
+            <a href="about.html">About Us</a>
+            <a href="services.html">Services</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="contact.html">Contact</a>
+        </div>
+    </header>
+
+    <main>
+        <div class="page-header">
+            <div class="container">
+                <h1>Comprehensive Services</h1>
+                <p style="color: var(--primary-dark); font-size: 1.25rem;">Installation, Maintenance, and Repair</p>
+            </div>
+        </div>
+
+        <section class="section-bg">
+            <div class="container">
+                <!-- Service 1 -->
+                <div class="service-detail-card">
+                    <div class="service-img-container">
+                        <img src="images/service_hvac.png" alt="HVAC Services" loading="lazy">
+                    </div>
+                    <div class="service-content">
+                        <h2>HVAC Maintenance & Repair</h2>
+                        <p>Keep your home or business perfectly climate-controlled. Our comprehensive HVAC services ensure your AC and heating units are running at peak efficiency, preventing breakdowns and lowering energy costs.</p>
+                        <ul>
+                            <li><i data-lucide="check-circle"></i> Emergency AC Repair</li>
+                            <li><i data-lucide="check-circle"></i> Furnace Install & Service</li>
+                            <li><i data-lucide="check-circle"></i> Annual Maintenance Plans</li>
+                        </ul>
+                        <div style="margin-top: 1rem;">
+                            <a href="contact.html" class="btn btn-primary">Schedule Service</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="service-detail-card">
+                    <div class="service-img-container">
+                        <img src="images/service_refrig.png" alt="Commercial Refrigeration" loading="lazy">
+                    </div>
+                    <div class="service-content">
+                        <h2>Commercial Refrigeration</h2>
+                        <p>Don't let a refrigeration failure cost you inventory. We specialize in swift, accurate repairs and solid installations for commercial restaurant coolers and freezers.</p>
+                        <ul>
+                            <li><i data-lucide="check-circle"></i> Walk-in Coolers & Freezers</li>
+                            <li><i data-lucide="check-circle"></i> Ice Machine Repair</li>
+                            <li><i data-lucide="check-circle"></i> 24/7 Emergency Service</li>
+                        </ul>
+                        <div style="margin-top: 1rem;">
+                            <a href="contact.html" class="btn btn-primary">Get a Quote</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="service-detail-card">
+                    <div class="service-img-container">
+                        <img src="images/hero_hvac_tech.png" alt="Hood Systems" loading="lazy">
+                    </div>
+                    <div class="service-content">
+                        <h2>Hood Systems Installation</h2>
+                        <p>Proper ventilation is critical for any commercial kitchen. We design, install, and maintain high-efficiency exhaust hood systems that comply with all health and safety codes.</p>
+                        <ul>
+                            <li><i data-lucide="check-circle"></i> Custom Exhaust Fabrication</li>
+                            <li><i data-lucide="check-circle"></i> Make-up Air Units</li>
+                            <li><i data-lucide="check-circle"></i> Code Compliance Upgrades</li>
+                        </ul>
+                        <div style="margin-top: 1rem;">
+                            <a href="contact.html" class="btn btn-primary">Schedule Evaluation</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Service 4 -->
+                <div class="service-detail-card">
+                    <div class="service-img-container">
+                        <img src="images/gallery_ac_outdoor.png" alt="Pool Heaters" loading="lazy">
+                    </div>
+                    <div class="service-content">
+                        <h2>Pool Heater Installs & Repair</h2>
+                        <p>Extend your swimming season well into the colder months. We sell, install, and service top-tier pool heating units for residential backyard pools.</p>
+                        <ul>
+                            <li><i data-lucide="check-circle"></i> Heat Pump Installations</li>
+                            <li><i data-lucide="check-circle"></i> Gas Heater Diagnostics</li>
+                            <li><i data-lucide="check-circle"></i> Annual Tune-ups</li>
+                        </ul>
+                        <div style="margin-top: 1rem;">
+                            <a href="contact.html" class="btn btn-primary">Schedule Service</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <footer class="footer">
+        <div class="container text-center" style="border-top: 1px solid rgba(255,255,255,0.1); padding-top: 2rem;">
+            <p>&copy; 2026 Airtech South Refrigeration. All Rights Reserved.</p>
+        </div>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>

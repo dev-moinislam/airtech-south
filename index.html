@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Airtech South Refrigeration provides expert HVAC, refrigeration, and pool heater services. Keep your home & business cool, warm, and efficient.">
+    <title>Airtech South Refrigeration | Expert HVAC & Refrigeration</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+
+    <style>
+        /* Specific Styles for Index */
+        .hero {
+            position: relative;
+            padding-top: 10rem;
+            padding-bottom: 8rem;
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            background-image: url('images/hero_hvac_tech.png');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to right, rgba(15, 23, 42, 0.95) 0%, rgba(15, 23, 42, 0.7) 50%, rgba(15, 23, 42, 0.3) 100%);
+            z-index: 1;
+        }
+
+        .hero-container {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-content {
+            max-width: 700px;
+        }
+
+        .hero-content h1 {
+            color: #FFFFFF;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-subheadline {
+            font-size: 1.25rem;
+            color: #E2E8F0;
+            margin-bottom: 2.5rem;
+            font-weight: 500;
+        }
+
+        .hero-btn-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        /* Services Grid */
+        .services-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        @media (min-width: 768px) {
+            .services-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (min-width: 1024px) {
+            .services-grid { grid-template-columns: repeat(4, 1fr); }
+        }
+
+        .service-card {
+            background: var(--bg-light);
+            border-radius: 0.5rem;
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: var(--transition);
+            border: 1px solid var(--bg-gray);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary-light);
+        }
+
+        .service-img {
+            height: 200px;
+            width: 100%;
+            object-fit: cover;
+        }
+
+        .service-body {
+            padding: 1.5rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .service-icon {
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .service-body p {
+            color: var(--text-muted);
+            flex: 1;
+        }
+
+        .service-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--accent);
+            font-weight: 600;
+            margin-top: 1rem;
+        }
+
+        /* Why Choose Us */
+        .features-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+        @media (min-width: 768px) {
+            .features-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        .feature-item {
+            display: flex;
+            gap: 1.5rem;
+            background: var(--bg-light);
+            padding: 2rem;
+            border-radius: 0.5rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .feature-icon-wrapper {
+            flex-shrink: 0;
+            width: 50px;
+            height: 50px;
+            background: var(--primary-light);
+            color: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Testimonials Simple Static Grid for reliability */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+        @media (min-width: 768px) {
+            .testimonials-grid { grid-template-columns: repeat(3, 1fr); }
+        }
+
+        .testimonial-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 2rem;
+            border-radius: 0.5rem;
+        }
+
+        .stars { color: #FBBF24; margin-bottom: 1rem; display: flex; gap: 0.25rem; }
+        .quote { font-style: italic; margin-bottom: 1.5rem; opacity: 0.9; }
+        .reviewer { display: flex; align-items: center; gap: 1rem; }
+        .reviewer-initial {
+            width: 40px; height: 40px;
+            background: var(--accent);
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 700;
+        }
+        .reviewer-info h4 { color: white; margin-bottom: 0; font-size: 1rem; }
+
+        /* Contact Section Grid */
+        .contact-layout {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 4rem;
+        }
+        @media (min-width: 1024px) {
+            .contact-layout { grid-template-columns: 1fr 1fr; }
+        }
+        .contact-form-card {
+            background: var(--bg-light);
+            padding: 3rem;
+            border-radius: 1rem;
+            box-shadow: var(--shadow-lg);
+        }
+        .contact-details h2 { margin-bottom: 1.5rem; }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container header-content">
+            <a href="index.html" class="logo">
+                <i data-lucide="snowflake" class="logo-icon"></i>
+                Airtech South
+            </a>
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="services.html">Services</a>
+                <a href="gallery.html">Gallery</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+            <div class="header-actions">
+                <a href="tel:+19126613072" class="btn btn-primary" style="font-size: 0.875rem; padding: 0.5rem 1rem;">
+                    <i data-lucide="phone"></i> 912-661-3072
+                </a>
+                <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle Menu">
+                    <i data-lucide="menu"></i>
+                </button>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div class="mobile-menu" id="mobile-menu">
+            <a href="index.html">Home</a>
+            <a href="about.html">About Us</a>
+            <a href="services.html">Services</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="contact.html">Contact</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero" id="home">
+            <div class="container hero-container">
+                <div class="hero-content">
+                    <h1>Keep Your Home & Business <span class="accent-text">Cool, Warm & Efficient</span></h1>
+                    <p class="hero-subheadline">Expert HVAC, Refrigeration, and Pool Heater Services in Your Area. Reliable solutions for residential and commercial needs.</p>
+                    <div class="hero-btn-group">
+                        <a href="contact.html" class="btn btn-primary">
+                            Request a Quote <i data-lucide="arrow-right"></i>
+                        </a>
+                        <a href="tel:+19126613072" class="btn btn-outline" style="color: white; border-color: white;">
+                            <i data-lucide="phone-call"></i> Call: +1 912-661-3072
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section class="section-bg" id="services">
+            <div class="container">
+                <div class="section-header text-center">
+                    <h2 class="highlight-text">Premium Services</h2>
+                    <p>Comprehensive climate and refrigeration solutions tailored for you.</p>
+                </div>
+                
+                <div class="services-grid">
+                    <!-- HVAC -->
+                    <div class="service-card">
+                        <img src="images/service_hvac.png" alt="HVAC Maintenance" class="service-img" loading="lazy">
+                        <div class="service-body">
+                            <i data-lucide="thermometer-snowflake" class="service-icon" width="32" height="32"></i>
+                            <h3>HVAC Maintenance & Repair</h3>
+                            <p>Full-service AC and heating repairs to ensure ultimate comfort and energy savings.</p>
+                            <a href="services.html" class="service-link">View Details <i data-lucide="chevron-right" width="16" height="16"></i></a>
+                        </div>
+                    </div>
+                    <!-- Refrigeration -->
+                    <div class="service-card">
+                        <img src="images/service_refrig.png" alt="Commercial Refrigeration" class="service-img" loading="lazy">
+                        <div class="service-body">
+                            <i data-lucide="refrigerator" class="service-icon" width="32" height="32"></i>
+                            <h3>Commercial Refrigeration</h3>
+                            <p>Installation and maintenance for walk-ins, freezers, and commercial cooling units.</p>
+                            <a href="services.html" class="service-link">View Details <i data-lucide="chevron-right" width="16" height="16"></i></a>
+                        </div>
+                    </div>
+                    <!-- Hood Systems -->
+                    <div class="service-card">
+                        <img src="images/hero_hvac_tech.png" alt="Hood Systems" class="service-img" loading="lazy" style="object-position: top;">
+                        <div class="service-body">
+                            <i data-lucide="wind" class="service-icon" width="32" height="32"></i>
+                            <h3>Hood System Installs</h3>
+                            <p>Commercial kitchen hood installations and service to keep your environment safe.</p>
+                            <a href="services.html" class="service-link">View Details <i data-lucide="chevron-right" width="16" height="16"></i></a>
+                        </div>
+                    </div>
+                    <!-- Pool Heaters -->
+                    <div class="service-card">
+                        <img src="images/gallery_ac_outdoor.png" alt="Pool Heaters" class="service-img" loading="lazy">
+                        <div class="service-body">
+                            <i data-lucide="waves" class="service-icon" width="32" height="32"></i>
+                            <h3>Pool Heater Installs</h3>
+                            <p>Extend your swimming season with reliable pool heating installations and maintenance.</p>
+                            <a href="services.html" class="service-link">View Details <i data-lucide="chevron-right" width="16" height="16"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Why Choose Us -->
+        <section>
+            <div class="container">
+                <div class="section-header text-center">
+                    <h2 class="highlight-text">Why Choose Us?</h2>
+                    <p>We build our business on trust, transparency, and top-tier expertise.</p>
+                </div>
+                
+                <div class="features-grid">
+                    <div class="feature-item">
+                        <div class="feature-icon-wrapper"><i data-lucide="shield-check"></i></div>
+                        <div>
+                            <h3>Trusted Technicians</h3>
+                            <p>Our team consists of fully licensed, insured, and experienced professionals.</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon-wrapper"><i data-lucide="zap"></i></div>
+                        <div>
+                            <h3>Fast & Reliable Service</h3>
+                            <p>We know emergencies happen. We guarantee prompt response times.</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon-wrapper"><i data-lucide="wallet"></i></div>
+                        <div>
+                            <h3>Transparent Pricing</h3>
+                            <p>Honest quotes with no hidden fees before any work begins.</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon-wrapper"><i data-lucide="thumbs-up"></i></div>
+                        <div>
+                            <h3>Satisfaction Guaranteed</h3>
+                            <p>We stand firmly behind the quality of our work on every single job.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials -->
+        <section class="dark-section">
+            <div class="container">
+                <div class="section-header text-center">
+                    <h2>What Our Clients Say</h2>
+                    <p>Real reviews from satisfied home and business owners.</p>
+                </div>
+                
+                <div class="testimonials-grid">
+                    <div class="testimonial-card">
+                        <div class="stars">
+                            <i data-lucide="star" fill="currentColor"></i><i data-lucide="star" fill="currentColor"></i><i data-lucide="star" fill="currentColor"></i><i data-lucide="star" fill="currentColor"></i><i data-lucide="star" fill="currentColor"></i>
+                        </div>
+                        <p class="quote">"Airtech South was phenomenal. They fixed our walk-in freezer on extremely short notice. A lifesaver for our restaurant!"</p>
+                        <div class="reviewer">
+                            <div class="reviewer-initial">M</div>
+                            <div class="reviewer-info">
+                                <h4>Marcus T.</h4>
+                                <span style="font-size: 0.875rem; color: #94A3B8;">Restaurant Owner</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="stars">
+                            <i data-lucide="star" fill="currentColor"></i><i data-lucide="star" fill="currentColor"></i><i data-lucide="star" fill="currentColor"></i><i data-lucide="star" fill="currentColor"></i><i data-lucide="star" fill="currentColor"></i>
+                        </div>
+                        <p class="quote">"Professional and quick. They installed our new pool heater just in time for summer. Transparent pricing too."</p>
+                        <div class="reviewer">
+                            <div class="reviewer-initial">S</div>
+                            <div class="reviewer-info">
+                                <h4>Sarah P.</h4>
+                                <span style="font-size: 0.875rem; color: #94A3B8;">Homeowner</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-card">
+                        <div class="stars">
+                            <i data-lucide="star" fill="currentColor"></i><i data-lucide="star" fill="currentColor"></i><i data-lucide="star" fill="currentColor"></i><i data-lucide="star" fill="currentColor"></i><i data-lucide="star" fill="currentColor"></i>
+                        </div>
+                        <p class="quote">"The team replaced our entire home HVAC system. They were tidy, respectful, and the house has never been cooler."</p>
+                        <div class="reviewer">
+                            <div class="reviewer-initial">D</div>
+                            <div class="reviewer-info">
+                                <h4>David L.</h4>
+                                <span style="font-size: 0.875rem; color: #94A3B8;">Homeowner</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quick Contact Section -->
+        <section id="contact-quick">
+            <div class="container">
+                <div class="contact-layout">
+                    <div class="contact-details">
+                        <h2 class="highlight-text">Ready for Reliable Service?</h2>
+                        <p>Fill out the form below or call us directly. Our professionals are standing by to solve your HVAC, refrigeration, or heating issues immediately.</p>
+                        
+                        <div style="margin-top: 2rem;">
+                            <div class="feature-item" style="box-shadow: none; padding: 1rem 0; background: transparent;">
+                                <div class="feature-icon-wrapper" style="width: 40px; height: 40px;"><i data-lucide="phone"></i></div>
+                                <div>
+                                    <h4 style="margin-bottom: 0;">Call Us</h4>
+                                    <p style="margin-bottom: 0;"><strong>+1 912-661-3072</strong></p>
+                                </div>
+                            </div>
+                            <div class="feature-item" style="box-shadow: none; padding: 1rem 0; background: transparent;">
+                                <div class="feature-icon-wrapper" style="width: 40px; height: 40px;"><i data-lucide="mail"></i></div>
+                                <div>
+                                    <h4 style="margin-bottom: 0;">Email Us</h4>
+                                    <p style="margin-bottom: 0;"><strong>info@airtechsouth.com</strong></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="contact-form-card">
+                        <form id="quickContactForm">
+                            <div class="form-group">
+                                <label for="name">Full Name</label>
+                                <input type="text" id="name" required placeholder="John Doe">
+                            </div>
+                            <div class="form-group">
+                                <label for="phone">Phone Number</label>
+                                <input type="tel" id="phone" required placeholder="(912) 555-0123">
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email Address</label>
+                                <input type="email" id="email" required placeholder="john@example.com">
+                            </div>
+                            <div class="form-group">
+                                <label for="service">Service Needed</label>
+                                <select id="service" required>
+                                    <option value="" disabled selected>Select a Service</option>
+                                    <option value="hvac">HVAC Repair/Install</option>
+                                    <option value="refrigeration">Commercial Refrigeration</option>
+                                    <option value="hoods">Hood Systems</option>
+                                    <option value="pool">Pool Heater</option>
+                                    <option value="other">Other / Not Sure</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="btn btn-primary" style="width: 100%;">Get Your Quote</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="index.html" class="logo" style="color: white;">
+                        <i data-lucide="snowflake" class="logo-icon" style="color: var(--accent);"></i>
+                        Airtech South
+                    </a>
+                    <p style="color: #94A3B8; margin-top: 1rem;">Expert HVAC, refrigeration, and pool heater services for residential and commercial clients.</p>
+                    <div class="footer-social">
+                        <a href="#" aria-label="Facebook"><i data-lucide="facebook"></i></a>
+                        <a href="#" aria-label="Instagram"><i data-lucide="instagram"></i></a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4>Resources</h4>
+                    <ul class="footer-links">
+                        <li><a href="faq.html">FAQ</a></li>
+                        <li><a href="blog.html">Blog & Tips</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-contact">
+                    <h4>Contact Us</h4>
+                    <div class="contact-item">
+                        <i data-lucide="phone"></i>
+                        <span>+1 912-661-3072</span>
+                    </div>
+                    <div class="contact-item">
+                        <i data-lucide="mail"></i>
+                        <span>info@airtechsouth.com</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                &copy; 2026 Airtech South Refrigeration. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+</body>
+</html>

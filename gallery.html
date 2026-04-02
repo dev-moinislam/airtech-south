@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Work | Airtech South Refrigeration</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .gallery-item { margin-bottom: 4rem; }
+        .gallery-item h3 { text-align: center; margin-bottom: 0.5rem; color: var(--primary); }
+        .gallery-item p { text-align: center; margin-bottom: 2rem; color: var(--text-muted); }
+        
+        .ba-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        @media(min-width: 768px){ .ba-container { grid-template-columns: 1fr 1fr; } }
+        
+        .ba-card { position: relative; border-radius: 0.5rem; overflow: hidden; height: 350px; box-shadow: var(--shadow-sm); }
+        .ba-card img { width: 100%; height: 100%; object-fit: cover; }
+        .ba-label { position: absolute; top: 1rem; left: 1rem; background: rgba(0,0,0,0.7); color: white; padding: 0.25rem 1rem; border-radius: 999px; font-weight: 600; }
+        .ba-label.before { background: #EF4444; }
+        .ba-label.after { background: var(--secondary-accent); }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container header-content">
+            <a href="index.html" class="logo"><i data-lucide="snowflake" class="logo-icon"></i> Airtech South</a>
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="about.html">About</a>
+                <a href="services.html">Services</a>
+                <a href="gallery.html" style="color: var(--accent);">Gallery</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+            <div class="header-actions">
+                <a href="tel:+19126613072" class="btn btn-primary" style="font-size: 0.875rem; padding: 0.5rem 1rem;"><i data-lucide="phone"></i> Call Now</a>
+                <button class="mobile-menu-btn" id="mobile-menu-btn"><i data-lucide="menu"></i></button>
+            </div>
+        </div>
+        <div class="mobile-menu" id="mobile-menu">
+            <a href="index.html">Home</a> <a href="about.html">About</a> <a href="services.html">Services</a> <a href="gallery.html">Gallery</a> <a href="contact.html">Contact</a>
+        </div>
+    </header>
+
+    <main>
+        <div class="page-header">
+            <div class="container">
+                <h1>Our Work Gallery</h1>
+                <p style="color: var(--primary-dark); font-size: 1.25rem;">See the results of our professional HVAC and Refrigeration services.</p>
+            </div>
+        </div>
+
+        <section>
+            <div class="container">
+                
+                <div class="gallery-item">
+                    <h3>Commercial Walk-In Cooler Repair</h3>
+                    <p>Restored optimal temperature and hygiene standards for a local fast-casual restaurant.</p>
+                    <div class="ba-container">
+                        <div class="ba-card">
+                            <img src="images/service_hvac.png" alt="Before Cooler" style="filter: grayscale(100%) blur(1px);">
+                            <div class="ba-label before">Before</div>
+                        </div>
+                        <div class="ba-card">
+                            <img src="images/service_refrig.png" alt="After Cooler">
+                            <div class="ba-label after">After</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="gallery-item">
+                    <h3>Residential HVAC Airflow Optimization</h3>
+                    <p>Cleared debris and replaced old components to boost home cooling efficiency by 40%.</p>
+                    <div class="ba-container">
+                        <div class="ba-card">
+                            <img src="images/gallery_ac_outdoor.png" alt="Before HVAC">
+                            <div class="ba-label before">Before</div>
+                        </div>
+                        <div class="ba-card">
+                            <img src="images/hero_hvac_tech.png" alt="After HVAC">
+                            <div class="ba-label after">After</div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container text-center" style="border-top: 1px solid rgba(255,255,255,0.1); padding-top: 2rem;">
+            <p>&copy; 2026 Airtech South Refrigeration. All Rights Reserved.</p>
+        </div>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>

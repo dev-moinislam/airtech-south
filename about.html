@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us | Airtech South Refrigeration</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .about-story { max-width: 800px; margin: 0 auto; text-align: center; }
+        .about-story p { font-size: 1.125rem; color: var(--text-muted); }
+        
+        .team-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        @media(min-width: 768px) { .team-grid { grid-template-columns: repeat(3, 1fr); } }
+        
+        .team-member {
+            background: var(--bg-gray);
+            border-radius: 0.5rem;
+            overflow: hidden;
+            text-align: center;
+        }
+        .team-member img { width: 100%; height: 300px; object-fit: cover; }
+        .team-member h3 { margin: 1.5rem 0 0.5rem; }
+        .team-member p { color: var(--accent); font-weight: 600; margin-bottom: 1.5rem; }
+
+        .certs-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        .cert-badge { display: flex; align-items: center; gap: 0.5rem; background: var(--bg-light); padding: 1rem 1.5rem; border-radius: 0.5rem; box-shadow: var(--shadow-sm); font-weight: 600; }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container header-content">
+            <a href="index.html" class="logo">
+                <i data-lucide="snowflake" class="logo-icon"></i> Airtech South
+            </a>
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="about.html" style="color: var(--accent);">About</a>
+                <a href="services.html">Services</a>
+                <a href="gallery.html">Gallery</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+            <div class="header-actions">
+                <a href="tel:+19126613072" class="btn btn-primary" style="font-size: 0.875rem; padding: 0.5rem 1rem;">
+                    <i data-lucide="phone"></i> 912-661-3072
+                </a>
+                <button class="mobile-menu-btn" id="mobile-menu-btn"><i data-lucide="menu"></i></button>
+            </div>
+        </div>
+        <div class="mobile-menu" id="mobile-menu">
+            <a href="index.html">Home</a>
+            <a href="about.html">About Us</a>
+            <a href="services.html">Services</a>
+            <a href="gallery.html">Gallery</a>
+            <a href="contact.html">Contact</a>
+        </div>
+    </header>
+
+    <main>
+        <div class="page-header">
+            <div class="container">
+                <h1>About Airtech South</h1>
+                <p style="color: var(--primary-dark); font-size: 1.25rem;">Dedicated to keeping you comfortable year-round.</p>
+            </div>
+        </div>
+
+        <section>
+            <div class="container about-story">
+                <h2 class="highlight-text">Our Story</h2>
+                <p>Airtech South Refrigeration has been serving homes and businesses with expert HVAC, refrigeration, and pool heater solutions for over a decade. Founded on the principles of honesty, reliability, and superior technical expertise, our goal is straight-forward: reliable service and completely satisfied customers.</p>
+                <p>Whether it's a sweltering summer day where your AC fails, or a busy restaurant night when the walk-in cooler goes down, Airtech South brings the experience to get it fixed right the first time.</p>
+            </div>
+        </section>
+
+        <section class="section-bg">
+            <div class="container">
+                <div class="section-header text-center">
+                    <h2>Meet Our Experts</h2>
+                    <p>Highly trained technicians ready to solve your problems.</p>
+                </div>
+                
+                <div class="team-grid">
+                    <div class="team-member">
+                        <div style="width: 100%; height: 300px; background: #CBD5E1; display:flex; align-items:center; justify-content:center;">
+                            <i data-lucide="user" style="width: 64px; height: 64px; color: #94A3B8;"></i>
+                        </div>
+                        <h3>James Wilson</h3>
+                        <p>Lead HVAC Technician</p>
+                    </div>
+                    <div class="team-member">
+                        <div style="width: 100%; height: 300px; background: #CBD5E1; display:flex; align-items:center; justify-content:center;">
+                            <i data-lucide="user" style="width: 64px; height: 64px; color: #94A3B8;"></i>
+                        </div>
+                        <h3>Mark Thompson</h3>
+                        <p>Commercial Refrigeration Specialist</p>
+                    </div>
+                    <div class="team-member">
+                        <div style="width: 100%; height: 300px; background: #CBD5E1; display:flex; align-items:center; justify-content:center;">
+                            <i data-lucide="user" style="width: 64px; height: 64px; color: #94A3B8;"></i>
+                        </div>
+                        <h3>Sarah Jenkins</h3>
+                        <p>Service Operations Manager</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <div class="container text-center">
+                <h2>Industry Certifications</h2>
+                <p>We hold ourselves to the highest standards in the industry.</p>
+                <div class="certs-container">
+                    <div class="cert-badge"><i data-lucide="award" style="color: var(--accent);"></i> EPA Certified</div>
+                    <div class="cert-badge"><i data-lucide="shield" style="color: var(--accent);"></i> Licensed & Insured</div>
+                    <div class="cert-badge"><i data-lucide="check-circle" style="color: var(--accent);"></i> NATE Certified Techs</div>
+                </div>
+                <div style="margin-top: 4rem;">
+                    <a href="contact.html" class="btn btn-primary btn-large">Meet Our Technicians / Request a Service</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container text-center" style="border-top: 1px solid rgba(255,255,255,0.1); padding-top: 2rem;">
+            <p>&copy; 2026 Airtech South Refrigeration. All Rights Reserved.</p>
+        </div>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>
